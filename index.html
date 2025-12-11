@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>For You ❤️</title>
+<style>
+:root{
+  --bg1:#1a0b2e; --bg2:#310c3b; --accent:#ff77aa; --text:#f5f3f7;
+}
+*{ box-sizing:border-box; }
+body{
+  margin:0; min-height:100vh; color:var(--text);
+  font-family: system-ui, -apple-system, Segoe UI,
+                Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  display:grid; place-items:center;
+  background: radial-gradient(circle at 20% 20%, rgba(255,182,193,0.3), transparent 60%),
+              radial-gradient(circle at 80% 80%, rgba(255,105,180,0.3), transparent 60%),
+              linear-gradient(135deg, var(--bg1), var(--bg2));
+  overflow:hidden;
+  transition: background 0.5s;
+}
+.card{
+  width: min(900px, 92vw); padding:28px; border-radius:24px;
+  backdrop-filter: blur(15px); background: rgba(0,0,0,0.45);
+  border:1px solid rgba(255,255,255,.12); box-shadow:0 20px 60px rgba(0,0,0,.45);
+  display:grid; grid-template-columns:1fr 1fr; gap:20px;
+  position:relative;
+}
+h1{
+  margin:0 0 12px; font-weight:800; letter-spacing:.5px;
+  text-align:left; font-size: clamp(28px, 5vw, 46px);
+  color: var(--accent);
+}
+h1 span{
+  font-family:'Cursive', sans-serif; font-size:1.2em; color:#ff77aa; margin-left:10px;
+}
+p.lead{
+  margin:0 0 18px; text-align:left; opacity:.95;
+  font-size: clamp(20px, 2.6vw, 24px);
+  color: red;
+}
+.story{
+  font-size:14px; opacity:0.85; margin-bottom:16px; line-height:1.5;
+}
+.photo-holder{
+  display:grid; place-items:center; position:relative;
+}
+.orbit-container{
+  width:200px; height:355px; /* 9:16 aspect ratio */
+  perspective:1000px; position:relative;
+  transform-style: preserve-3d;
+}
+.runner{
+  width:120px; height:213px; /* 9:16 ratio */
+  border-radius:20px; object-fit:cover;
+  border:3px solid rgba(255,182,193,0.5);
+  box-shadow:0 10px 35px rgba(255,105,180,0.5);
+  position:absolute; top:50%; left:50%; transform-style: preserve-3d;
+  backface-visibility:hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s;
+}
+.runner:hover{
+  transform: scale(1.2) rotateY(20deg);
+  box-shadow:0 15px 50px rgba(255,182,193,0.8);
+}
+.controls{
+  display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;
+  flex-direction:column;
+}
+button{
+  cursor:pointer; padding:14px 20px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.2);
+  background: linear-gradient(180deg,
+              rgba(255,105,180,.3),
+              rgba(255,255,255,.04));
+  color: var(--text); font-weight:700; letter-spacing:.4px;
+  transition:.3s all; width:100%; text-align:center;
+}
+button:hover{
+  transform: translateY(-3px) scale(1.05);
+  box-shadow:0 18px 38px rgba(255,105,180,.5);
+}
+button.secondary{ opacity:.85; font-weight:600; }
+.warning-text{
+  text-align:center; color:#ff6b9a; font-weight:700; margin-bottom:6px;
+  font-size:14px;
+  display:none;
+}
+.hearts{
+  position: fixed; inset:0; pointer-events:none; overflow:hidden;
+}
+.heart{
+  position:absolute; font-size:18px; animation: float 8s linear infinite; opacity:.7;
+}
+@keyframes float{
+  from{ transform: translateY(110vh) rotate(0deg); }
+  to{ transform: translateY(-10vh) rotate(360deg); }
+}
+.footer{
+  grid-column:1/-1; text-align:left; opacity:.9;
+  margin-top:18px; font-size:14px; color:var(--accent);
+}
+.background-3d{
+  position:absolute; top:0; left:0; width:100%; height:100%;
+  pointer-events:none;
+  background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+  transform: translateZ(-200px) rotateX(10deg) rotateY(10deg);
+  filter: drop-shadow(0 0 30px rgba(255,182,193,0.7));
+  animation: float3d 20s linear infinite;
+}
+@keyframes float3d{
+  0% { transform: translateZ(-200px) rotateX(10deg) rotateY(10deg); }
+  50%{ transform: translateZ(-220px) rotateX(15deg) rotateY(15deg); }
+  100%{ transform: translateZ(-200px) rotateX(10deg) rotateY(10deg); }
+}
+.goodbye{
+  position:fixed; inset:0; background:#1a0b2e; color:#ff77aa;
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  text-align:center; padding:20px; font-family: 'Segoe UI', sans-serif;
+  z-index:2000;
+}
+.goodbye h1{
+  font-size: clamp(40px, 10vw, 100px);
+  font-family: 'Cursive', sans-serif;
+  margin-bottom:20px;
+}
+.goodbye p{
+  font-size: 18px; line-height:1.6; max-width:600px;
+}
+</style>
+</head>
+<body>
+
+<div class="background-3d"></div>
+<div class="hearts" id="hearts"></div>
+
+<main class="card" id="mainCard">
+  <div class="content">
+    <h1>
+      Hey, beautiful… 🌙 <span>Dear ADU</span>
+    </h1>
+    <p class="story">
+      On this magical night, the stars whispered your name. Every floating heart above carries a secret wish... to see your smile. 💖
+      I hope you feel this tiny spark I sent you in this page. 🌌
+    </p>
+    <p class="lead">
+      Will you go on a date with me?
+    </p>
+    <p>Click “Yes” to open my chat.</p>
+    <p>if it is 'yes' ke monday eske sunday and ken mertesh tsafilgn 'yes' milewn stneki</p>
+    <div class="controls" id="initialButtons">
+      <a href="https://t.me/kaleabad" target="_blank">
+        <button id="yesBtn">Yes 💖</button>
+      </a>
+      <button id="noBtn" class="secondary">No ❌</button>
+      <div class="warning-text" id="noWarning">Think again… it is the least chance to have a future with me 💔</div>
+      <button id="sureNoBtn" class="secondary" style="display:none;">I'm sure no ❌</button>
+    </div>
+
+    <p class="yt-legal">Click “Yes” to open my chat. I’ll wait for your message. 💌</p>
+  </div>
+
+  <div class="photo-holder">
+    <div class="orbit-container" id="orbit">
+      <img class="runner" src="photo_2025-12-08_23-57-05.jpg" alt="">
+      <img class="runner" src="photo_2025-12-08_23-20-28.jpg" alt="">
+      <img class="runner" src="photo_2025-12-08_23-18-28.jpg" alt="">
+      <img class="runner" src="photo_2025-12-08_23-18-14.jpg" alt="">
+      <img class="runner" src="photo_2025-12-08_23-18-09.jpg" alt="">
+    </div>
+  </div>
+
+  <p class="footer">P.S. Every heart above is carrying a tiny whisper, hoping you’ll say “Yes”. 💞</p>
+
+  <!-- Royalty-free romantic song -->
+  <audio id="bgmusic"
+         src="John Legend - All of Me (Lyrics).mp3"
+         loop>
+  </audio>
+</main>
+
+<script>
+// floating hearts
+const hearts = document.getElementById('hearts');
+const emojis = ['💖','💘','💝','💞','💟','💕','❤️'];
+function spawnHeart(){
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  h.style.left = Math.random()*100 + 'vw';
+  h.style.animationDuration = (6 + Math.random()*6) + 's';
+  h.style.fontSize = (16 + Math.random()*22) + 'px';
+  hearts.appendChild(h);
+  setTimeout(()=>h.remove(), 12000);
+}
+setInterval(spawnHeart, 300);
+
+// orbit drag
+const orbit = document.getElementById('orbit');
+let isDragging = false, startX, rotationY = 0, velocity = 0;
+orbit.addEventListener('mousedown', e=>{ isDragging=true; startX=e.clientX; });
+document.addEventListener('mouseup', ()=>{ isDragging=false; });
+document.addEventListener('mousemove', e=>{
+  if(!isDragging) return;
+  const deltaX = e.clientX - startX;
+  rotationY += deltaX * 0.5;
+  velocity = deltaX * 0.5;
+  startX = e.clientX;
+  updateRunners();
+});
+function updateRunners(){
+  const runners = orbit.querySelectorAll('.runner');
+  const count = runners.length;
+  runners.forEach((runner,i)=>{
+    const angle = (360/count)*i + rotationY;
+    runner.style.transform = `rotateY(${angle}deg) translateX(130px) rotateY(${-angle}deg) translateY(-40px)`;
+  });
+}
+function animate(){
+  if(!isDragging){
+    rotationY += velocity;
+    velocity *= 0.95;
+    updateRunners();
+  }
+  requestAnimationFrame(animate);
+}
+animate();
+
+// audio fade in
+const bgmusic = document.getElementById('bgmusic');
+bgmusic.volume = 0;
+document.addEventListener('click', function startMusic(){
+  bgmusic.play().catch(()=>{});
+  let vol = 0;
+  const fade = setInterval(()=>{
+    vol += 0.02;
+    if(vol>=0.5){ vol = 0.5; clearInterval(fade); }
+    bgmusic.volume = vol;
+  }, 50);
+  document.removeEventListener('click', startMusic);
+});
+
+// No button behavior
+const noBtn = document.getElementById('noBtn');
+const noWarning = document.getElementById('noWarning');
+const sureNoBtn = document.getElementById('sureNoBtn');
+
+noBtn.addEventListener('click', ()=>{
+  noBtn.style.display = 'none';
+  noWarning.style.display = 'block';
+  sureNoBtn.style.display = 'block';
+});
+
+sureNoBtn.addEventListener('click', ()=>{
+  document.body.innerHTML = `
+      <div class="goodbye">
+        <h1>Dear ADU</h1>
+        <p>Though you chose no, I still wish you all the happiness. I like you and imagined a future with you.  
+        If not, I respect your choice. So, goodbye dear ADU ❤️</p>
+      </div>
+    `;
+});
+</script>
+
+</body>
+</html>
